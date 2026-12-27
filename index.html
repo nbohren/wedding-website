@@ -210,7 +210,7 @@ html[dir="rtl"] .home h3{font-family:var(--ar)}
 
 /* travel cards */
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
-.grid3 .cell{background:rgba(250,245,233,.6);border:1px solid var(--line);border-radius:8px;padding:clamp(26px,3.4vw,38px)}
+.grid2 .cell,.grid3 .cell{background:rgba(250,245,233,.6);border:1px solid var(--line);border-radius:8px;padding:clamp(26px,3.4vw,38px)}
 .cell .t{font-family:var(--serif);font-weight:500;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
 .cell h3{font-family:var(--hero);font-size:26px;font-weight:400;margin-bottom:10px;color:var(--ink)}
 .cell p{font-family:var(--serif);color:var(--soft);font-size:16px;line-height:1.7}
@@ -232,6 +232,20 @@ html[dir="rtl"] .stay-h{font-family:var(--ar)}
 .map-legend .dot.hotel{background:#6f7746}
 .leaflet-popup-content{font-family:var(--serif);font-size:14px;line-height:1.5}
 .leaflet-popup-content a{color:var(--olive-deep)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:44px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.sleep-block{margin-top:22px;text-align:center;background:rgba(250,245,233,.6);border:1px solid var(--line);border-radius:8px;padding:clamp(28px,4vw,46px)}
+.sleep-block .t{font-family:var(--serif);font-weight:500;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.sleep-block h3{font-family:var(--hero);font-size:clamp(24px,3vw,30px);font-weight:400;margin-bottom:16px;color:var(--ink)}
+html[dir="rtl"] .sleep-block h3{font-family:var(--ar)}
+.sleep-body{font-family:var(--serif);font-size:clamp(16px,1.9vw,18px);color:var(--soft);max-width:72ch;margin:0 auto;line-height:1.8}
+.sleep-body a{color:var(--olive-deep)}
+.openmap-link{color:var(--olive-deep);cursor:pointer;border-bottom:1px solid var(--gold);text-decoration:none}
+.openmap-link:hover{color:var(--ink)}
+.sleep-block .map-embed{margin:26px auto 0}
+.sleep-block .map-legend{margin-top:14px}
+.map-legend .dot.stay{background:#a0522d}
+.map-embed[hidden],.map-legend[hidden]{display:none}
 
 /* schedule timeline */
 .timeline{max-width:420px;margin:48px auto 0;position:relative;text-align:left}
@@ -476,7 +490,7 @@ footer small{font-family:var(--serif);color:#b7ae97;letter-spacing:.18em;font-si
     <img src="photos/venue-aerial.jpg" alt="Rocca di Lonato seen from above" />
   </div>
   <div class="wrap">
-    <div class="grid3 reveal">
+    <div class="grid2 reveal">
       <div class="cell">
         <div class="t" data-i18n="travel_air_t">By air</div>
         <h3 class="serif" data-i18n="travel_air_h">Nearest airports</h3>
@@ -487,29 +501,17 @@ footer small{font-family:var(--serif);color:#b7ae97;letter-spacing:.18em;font-si
         <h3 class="serif" data-i18n="travel_train_h">Trains &amp; parking</h3>
         <p data-i18n="travel_train_b">Fast trains stop at Desenzano del Garda–Sirmione, 10 min from Lonato by taxi. Free parking is available at the venue.</p>
       </div>
-      <div class="cell">
-        <div class="t" data-i18n="travel_sleep_t">Where to sleep</div>
-        <h3 class="serif" data-i18n="travel_sleep_h">Staying nearby</h3>
-        <p data-i18n="travel_sleep_b">Lonato del Garda, Desenzano and Sirmione all have lovely hotels by the lake.</p>
+    </div>
+    <div class="sleep-block reveal">
+      <div class="t" data-i18n="travel_sleep_t">Where to sleep</div>
+      <h3 class="serif" data-i18n="travel_sleep_h">Staying nearby</h3>
+      <div class="sleep-body" data-i18n="travel_sleep_b">We'll be staying with our parents at <a href='https://wineresort.contithun.com/en' target='_blank' rel='noopener'>Conti Thun</a>, a beautiful wine resort on Lake Garda, roughly a 20-minute drive from the venue, from 6 to 9 May. You're warmly welcome to join us there. The resort asks that all bookings be made directly through their website.<br><br>If you'd like to stay fewer nights than the minimum stay shown online, simply email the resort and mention that you're attending our wedding — we've arranged special conditions for our guests, and they'll be happy to help.<br><br>There are also plenty of other hotels and Airbnbs around Lonato del Garda, Desenzano and Sirmione — a few are pinned on the map under this <a class='openmap-link' role='button' tabindex='0'>link</a>.<br><br>We haven't stayed at these ourselves, so do check each one's location, photos and reviews before booking to make sure it suits you.<br><br>And if you'd like to share a room with another guest, just let us know and we'll happily connect you with each other.</div>
+      <div class="map-embed" id="hotelmapwrap" hidden><div id="hotelmap"></div></div>
+      <div class="map-legend" id="maplegend" hidden>
+        <span class="map-legend-item"><span class="dot venue"></span><span data-i18n="map_legend_venue">Venue</span></span>
+        <span class="map-legend-item"><span class="dot stay"></span><span data-i18n="map_legend_stay">Where we're staying</span></span>
+        <span class="map-legend-item"><span class="dot hotel"></span><span data-i18n="map_legend_hotels">Hotels</span></span>
       </div>
-    </div>
-  </div>
-
-<div class="wrap reveal stay">
-    <h3 class="serif stay-h" data-i18n="stay_h">Where we're staying</h3>
-    <p class="stay-p" data-i18n="stay_conti">We'll be staying with our parents at Conti Thun, a beautiful wine resort on Lake Garda, roughly a 20-minute drive from the venue, from 6 to 9 May. You're warmly welcome to join us there — the resort asks that all bookings be made directly through their website.</p>
-    <p class="stay-p" data-i18n="stay_short">If you'd like to stay fewer nights than the minimum stay shown online, simply email the resort and mention that you're attending our wedding — we've arranged special conditions for our guests, and they'll be happy to help.</p>
-    <p class="stay-p" data-i18n="stay_more">There are also plenty of other hotels and Airbnbs around Lonato del Garda, Desenzano and Sirmione — a few are pinned on the map below.</p>
-    <p class="stay-p stay-note" data-i18n="stay_check">We haven't stayed at these ourselves, so do check each one's location, photos and reviews before booking to make sure it suits you.</p>
-    <p class="stay-p" data-i18n="stay_friend">And if you'd like to share a room with another guest, just let us know — we'll happily connect you with each other.</p>
-    <div class="stay-links">
-      <a class="paybtn" href="https://wineresort.contithun.com/en" target="_blank" rel="noopener" data-i18n="stay_book">Book at Conti Thun →</a>
-      <a class="textlink" href="https://www.airbnb.com/s/Lonato-del-Garda--Italy/homes" target="_blank" rel="noopener" data-i18n="map_airbnb">Airbnbs nearby →</a>
-    </div>
-    <div class="map-embed"><div id="hotelmap"></div></div>
-    <div class="map-legend">
-      <span class="map-legend-item"><span class="dot venue"></span><span data-i18n="map_legend_venue">Venue</span></span>
-      <span class="map-legend-item"><span class="dot hotel"></span><span data-i18n="map_legend_hotels">Hotels</span></span>
     </div>
   </div>
 </section>
@@ -695,10 +697,10 @@ const I18N = {
     travel_train_t:"By train & road", travel_train_h:"Trains & parking",
     travel_train_b:"Fast trains stop at Desenzano del Garda–Sirmione, 10 min from Lonato by taxi. Free parking is available at the venue.",
     travel_sleep_t:"Where to sleep", travel_sleep_h:"Staying nearby",
-    travel_sleep_b:"Lonato del Garda, Desenzano and Sirmione all have lovely hotels by the lake.",
+    travel_sleep_b:"We'll be staying with our parents at <a href='https://wineresort.contithun.com/en' target='_blank' rel='noopener'>Conti Thun</a>, a beautiful wine resort on Lake Garda, roughly a 20-minute drive from the venue, from 6 to 9 May. You're warmly welcome to join us there. The resort asks that all bookings be made directly through their website.<br><br>If you'd like to stay fewer nights than the minimum stay shown online, simply email the resort and mention that you're attending our wedding — we've arranged special conditions for our guests, and they'll be happy to help.<br><br>There are also plenty of other hotels and Airbnbs around Lonato del Garda, Desenzano and Sirmione — a few are pinned on the map under this <a class='openmap-link' role='button' tabindex='0'>link</a>.<br><br>We haven't stayed at these ourselves, so do check each one's location, photos and reviews before booking to make sure it suits you.<br><br>And if you'd like to share a room with another guest, just let us know and we'll happily connect you with each other.",
     travel_directions:"Get directions →",
     stay_h:"Where we're staying", stay_book:"Book at Conti Thun →", map_airbnb:"Airbnbs nearby →",
-    map_legend_venue:"Venue", map_legend_hotels:"Hotels",
+    map_legend_venue:"Venue", map_legend_stay:"Where we're staying", map_legend_hotels:"Hotels",
     stay_conti:"We'll be staying with our parents at Conti Thun, a beautiful wine resort on Lake Garda, roughly a 20-minute drive from the venue, from 6 to 9 May. You're warmly welcome to join us there — the resort asks that all bookings be made directly through their website.",
     stay_short:"If you'd like to stay fewer nights than the minimum stay shown online, simply email the resort and mention that you're attending our wedding — we've arranged special conditions for our guests, and they'll be happy to help.",
     stay_more:"There are also plenty of other hotels and Airbnbs around Lonato del Garda, Desenzano and Sirmione — a few are pinned on the map below.",
@@ -759,10 +761,10 @@ const I18N = {
     travel_train_t:"En train & voiture", travel_train_h:"Trains & parking",
     travel_train_b:"Les trains rapides s'arrêtent à Desenzano del Garda–Sirmione, à 10 min de Lonato en taxi. Un parking gratuit est disponible sur place.",
     travel_sleep_t:"Où dormir", travel_sleep_h:"Se loger à proximité",
-    travel_sleep_b:"Lonato del Garda, Desenzano et Sirmione offrent de beaux hôtels au bord du lac.",
+    travel_sleep_b:"Nous séjournerons avec nos parents au <a href='https://wineresort.contithun.com/en' target='_blank' rel='noopener'>Conti Thun</a>, un magnifique wine resort au bord du lac de Garde, à une vingtaine de minutes en voiture du lieu, du 6 au 9 mai. Vous êtes chaleureusement invités à nous y rejoindre. Le resort demande que toutes les réservations se fassent directement sur son site.<br><br>Si vous souhaitez rester moins de nuits que le séjour minimum indiqué en ligne, écrivez simplement au resort en précisant que vous assistez à notre mariage — nous avons négocié des conditions spéciales pour nos invités, et ils se feront un plaisir de vous aider.<br><br>Il y a aussi de nombreux autres hôtels et Airbnb autour de Lonato del Garda, Desenzano et Sirmione — quelques-uns sont indiqués sur la carte sous ce <a class='openmap-link' role='button' tabindex='0'>lien</a>.<br><br>Nous n'y avons pas séjourné nous-mêmes : pensez à vérifier l'emplacement, les photos et les avis de chaque établissement avant de réserver, pour être sûrs qu'il vous convienne.<br><br>Et si vous souhaitez partager une chambre avec un autre invité, faites-le-nous savoir et nous vous mettrons volontiers en contact.",
     travel_directions:"Obtenir l'itinéraire →",
     stay_h:"Où nous logeons", stay_book:"Réserver au Conti Thun →", map_airbnb:"Airbnb à proximité →",
-    map_legend_venue:"Lieu", map_legend_hotels:"Hôtels",
+    map_legend_venue:"Lieu", map_legend_stay:"Où nous logeons", map_legend_hotels:"Hôtels",
     stay_conti:"Nous séjournerons avec nos parents au Conti Thun, un magnifique wine resort au bord du lac de Garde, à une vingtaine de minutes en voiture du lieu, du 6 au 9 mai. Vous êtes chaleureusement invités à nous y rejoindre — le resort demande que toutes les réservations se fassent directement sur son site.",
     stay_short:"Si vous souhaitez rester moins de nuits que le séjour minimum indiqué en ligne, écrivez simplement au resort en précisant que vous assistez à notre mariage — nous avons négocié des conditions spéciales pour nos invités, et ils se feront un plaisir de vous aider.",
     stay_more:"Il y a aussi de nombreux autres hôtels et Airbnb autour de Lonato del Garda, Desenzano et Sirmione — quelques-uns sont indiqués sur la carte ci-dessous.",
@@ -823,10 +825,10 @@ const I18N = {
     travel_train_t:"بالقطار والسيّارة", travel_train_h:"القطارات والمواقف",
     travel_train_b:"تتوقف القطارات السريعة في ديزينزانو ديل غاردا–سيرميوني، على بُعد ١٠ دقائق من لوناتو بسيّارة الأجرة. يتوفّر موقف مجّاني في الموقع.",
     travel_sleep_t:"أين تقيمون", travel_sleep_h:"الإقامة القريبة",
-    travel_sleep_b:"تضمّ لوناتو ديل غاردا وديزينزانو وسيرميوني فنادق جميلة على ضفاف البحيرة.",
+    travel_sleep_b:"سنقيم مع والدينا في <a href='https://wineresort.contithun.com/en' target='_blank' rel='noopener'>Conti Thun</a>، وهو منتجع نبيذ جميل على بحيرة غاردا، على بُعد نحو عشرين دقيقة بالسيارة من المكان، من ٦ إلى ٩ أيّار. يسعدنا انضمامكم إلينا هناك. ويطلب المنتجع أن تتم جميع الحجوزات مباشرةً عبر موقعه الإلكتروني.<br><br>وإذا رغبتم في الإقامة ليالٍ أقل من الحدّ الأدنى المذكور على الموقع، راسلوا المنتجع عبر البريد الإلكتروني واذكروا أنكم من ضيوف زفافنا — فقد رتّبنا شروطاً خاصة لضيوفنا، وسيسعدهم مساعدتكم.<br><br>كما تتوفّر فنادق أخرى كثيرة وشقق Airbnb حول لوناتو ديل غاردا وديزينزانو وسيرميوني — بعضها محدّد على الخريطة عبر هذا <a class='openmap-link' role='button' tabindex='0'>الرابط</a>.<br><br>لم نقم في هذه الفنادق بأنفسنا، لذا يرجى التحقّق من موقع كل فندق وصوره وتقييماته قبل الحجز للتأكد من أنه يناسبكم.<br><br>وإن رغبتم بمشاركة غرفة مع ضيف آخر، أخبرونا وسيسعدنا أن نجمع بينكم.",
     travel_directions:"← عرض الاتّجاهات",
     stay_h:"أين نقيم", stay_book:"← الحجز في Conti Thun", map_airbnb:"← شقق Airbnb القريبة",
-    map_legend_venue:"مكان الزفاف", map_legend_hotels:"الفنادق",
+    map_legend_venue:"مكان الزفاف", map_legend_stay:"مكان إقامتنا", map_legend_hotels:"الفنادق",
     stay_conti:"سنقيم مع والدينا في Conti Thun، وهو منتجع نبيذ جميل على بحيرة غاردا، على بُعد نحو عشرين دقيقة بالسيارة من المكان، من ٦ إلى ٩ أيّار. يسعدنا انضمامكم إلينا هناك — ويطلب المنتجع أن تتم جميع الحجوزات مباشرةً عبر موقعه الإلكتروني.",
     stay_short:"وإذا رغبتم في الإقامة ليالٍ أقل من الحدّ الأدنى المذكور على الموقع، راسلوا المنتجع عبر البريد الإلكتروني واذكروا أنكم من ضيوف زفافنا — فقد رتّبنا شروطاً خاصة لضيوفنا، وسيسعدهم مساعدتكم.",
     stay_more:"تتوفّر أيضاً فنادق أخرى كثيرة وشقق Airbnb حول لوناتو ديل غاردا وديزينزانو وسيرميوني — بعضها محدّد على الخريطة أدناه.",
@@ -1181,11 +1183,13 @@ document.getElementById("submitNo").addEventListener("click", ()=>{
 })();
 </script>
 <script>
-/* Accommodation map — venue (gold) + nearby hotels (olive). Approx. pins;
-   each popup links to the exact place on Google Maps. */
+/* Accommodation map — opens when a guest clicks "other hotels".
+   Venue (gold), Conti Thun = where we're staying (terracotta), other hotels (olive).
+   Approx. pins; each popup links to the exact place on Google Maps. */
 (function(){
   function gmaps(q){ return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q); }
-  var VENUE = {name:"Rocca di Lonato (Venue)", q:"Rocca di Lonato Lonato del Garda", lat:45.4607, lng:10.4866};
+  var VENUE   = {name:"Rocca di Lonato (Venue)", q:"Rocca di Lonato Lonato del Garda", lat:45.4607, lng:10.4866};
+  var OURSTAY = {name:"Conti Thun (where we're staying)", q:"Conti Thun Wine Resort Puegnago del Garda", lat:45.5460, lng:10.5610};
   var HOTELS = [
     {name:"Splendido Bay Luxury Spa Resort", town:"Padenghe sul Garda", lat:45.5035, lng:10.5088},
     {name:"QC Grand Hotel Villa Arzaga", town:"Calvagese della Riviera", lat:45.5262, lng:10.4695},
@@ -1196,28 +1200,41 @@ document.getElementById("submitNo").addEventListener("click", ()=>{
     {name:"Palace Hotel", town:"Desenzano del Garda", lat:45.4702, lng:10.5350},
     {name:"Hotel Palazzo del Garda & Spa", town:"Desenzano del Garda", lat:45.4726, lng:10.5402}
   ];
+  function dot(latlng,color,r){ return L.circleMarker(latlng,{radius:r,color:"#fff",weight:2,fillColor:color,fillOpacity:1}); }
   function init(){
     if(typeof L==="undefined"){ return setTimeout(init,200); }
     var el=document.getElementById("hotelmap"); if(!el||el._done) return; el._done=true;
     var map=L.map(el,{scrollWheelZoom:false});
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{
-      maxZoom:19, attribution:"Imagery &copy; Esri"}).addTo(map);
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{
-      maxZoom:19, opacity:0.9}).addTo(map);
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19, attribution:"Imagery &copy; Esri"}).addTo(map);
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19, opacity:0.9}).addTo(map);
     var pts=[];
-    var venue=L.circleMarker([VENUE.lat,VENUE.lng],{radius:10,color:"#fff",weight:2,fillColor:"#b3924f",fillOpacity:1}).addTo(map);
-    venue.bindPopup("<b>"+VENUE.name+"</b><br><a href='"+gmaps(VENUE.q)+"' target='_blank' rel='noopener'>Open in Google Maps →</a>");
+    var v=dot([VENUE.lat,VENUE.lng],"#b3924f",10).addTo(map);
+    v.bindPopup("<b>"+VENUE.name+"</b><br><a href='"+gmaps(VENUE.q)+"' target='_blank' rel='noopener'>Open in Google Maps →</a>");
     pts.push([VENUE.lat,VENUE.lng]);
+    var s=dot([OURSTAY.lat,OURSTAY.lng],"#a0522d",9).addTo(map);
+    s.bindPopup("<b>"+OURSTAY.name+"</b><br><a href='"+gmaps(OURSTAY.q)+"' target='_blank' rel='noopener'>Open in Google Maps →</a>");
+    pts.push([OURSTAY.lat,OURSTAY.lng]);
     HOTELS.forEach(function(h){
-      var m=L.circleMarker([h.lat,h.lng],{radius:8,color:"#fff",weight:2,fillColor:"#6f7746",fillOpacity:1}).addTo(map);
+      var m=dot([h.lat,h.lng],"#6f7746",8).addTo(map);
       m.bindPopup("<b>"+h.name+"</b><br>"+h.town+"<br><a href='"+gmaps(h.name+" "+h.town)+"' target='_blank' rel='noopener'>Open in Google Maps →</a>");
       pts.push([h.lat,h.lng]);
     });
     map.fitBounds(pts,{padding:[40,40]});
     setTimeout(function(){ map.invalidateSize(); map.fitBounds(pts,{padding:[40,40]}); }, 400);
   }
-  if(document.readyState==="complete") init();
-  else window.addEventListener("load", init);
+  function openMap(){
+    var w=document.getElementById("hotelmapwrap"), lg=document.getElementById("maplegend");
+    if(!w) return;
+    w.hidden=false; if(lg) lg.hidden=false;
+    init();
+    setTimeout(function(){ w.scrollIntoView({behavior:"smooth", block:"center"}); }, 150);
+  }
+  document.addEventListener("click", function(e){
+    var t=e.target.closest(".openmap-link"); if(t){ e.preventDefault(); openMap(); }
+  });
+  document.addEventListener("keydown", function(e){
+    if((e.key==="Enter"||e.key===" ") && e.target.classList && e.target.classList.contains("openmap-link")){ e.preventDefault(); openMap(); }
+  });
 })();
 </script>
 </body>
